@@ -105,6 +105,16 @@
     gap: 12px;
     margin-bottom: 40px;
   }
+  /* Apple's official badges: keep the artwork unmodified, at least 40px tall,
+     with clear space of a quarter of its height. */
+  .apple-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    padding-bottom: 6px;
+  }
+  .apple-badges img { display: block; height: 50px; width: auto; }
   .store-button {
     display: flex;
     align-items: center;
@@ -174,16 +184,10 @@
   <p class="tagline">Live rocket launch countdowns, real weather, and the jellyfish‑plume alert you won't find anywhere else.</p>
 
   <div class="stores">
-    <a class="store-button" href="https://apps.apple.com/app/id6794750968" id="btn-ios">
-      <span class="glyph">📱</span>
-      <span class="label"><strong>App Store</strong><span>iPhone &amp; iPad</span></span>
-      <span class="chev">›</span>
-    </a>
-    <a class="store-button" href="https://apps.apple.com/app/id6794750968" id="btn-mac">
-      <span class="glyph">💻</span>
-      <span class="label"><strong>App Store</strong><span>Mac</span></span>
-      <span class="chev">›</span>
-    </a>
+    <div class="apple-badges">
+      <a href="https://apps.apple.com/app/id6794750968" id="btn-ios"><img src="app-store-badge.svg" width="150" height="50" alt="Download on the App Store for iPhone and iPad"></a>
+      <a href="https://apps.apple.com/app/id6794750968" id="btn-mac"><img src="mac-app-store-badge.svg" width="195" height="50" alt="Download on the Mac App Store"></a>
+    </div>
     <a class="store-button" href="https://play.google.com/store/apps/details?id=com.joshuajustice.rocketwatch" id="btn-android">
       <span class="glyph">🤖</span>
       <span class="label"><strong>Google Play</strong><span>Android</span></span>

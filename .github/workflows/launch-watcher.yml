@@ -1,5 +1,6 @@
 # Reads the public launch feed from GitHub's address pool and hands it to the
-# Rocket Watch push service, which wakes the app when a launch moves or goes on hold.
+# Rocket Watch push service, which wakes the app when a launch moves or goes on hold
+# and sends launch alerts to devices that do not already have them.
 # (The push service's own reads are often throttled by Space Devs.)
 name: Launch watcher
 
@@ -28,7 +29,7 @@ jobs:
             'https://ll.thespacedevs.com/2.3.0/launches/upcoming/?location__ids=12,27,143,11&limit=40&mode=normal')
           echo "Space Devs: HTTP $code"
           if [ "$code" != "200" ]; then head -c 200 feed.json; echo; exit 0; fi
-          jq -c '{launches: [.results[] | {id, net, status: .status.abbrev, location: .pad.location.id}]}' feed.json > payload.json
+          jq -c '{launches: [.results[] | {id, net, status: .status.abbrev, location: .pad.location.id, name: (.mission.name // .name), precision: .net_precision.name}]}' feed.json > payload.json
           code=$(curl -sS -m 40 -o resp.json -w '%{http_code}' -X POST \
             -H "x-ingest-token: $INGEST_TOKEN" -H 'content-type: application/json' \
             --data @payload.json https://push.rocketwatch.app/v1/ingest)
